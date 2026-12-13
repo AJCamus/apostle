@@ -24,6 +24,11 @@ R2-D2 over humanoid robots. Helpful, wheeled, task-shaped.
 
 Full architecture: [docs/architecture.md](docs/architecture.md)
 
+## Try the shell
+
+**[Live public demo](https://muse.ai/s/apostle-os-shell-public-demo-nxl78syxbxsf9r/3El0CsFbURHbTe6dnAD7j8luzk2NZGigFnyG9gbVXpo)** - five task surfaces that reassemble around the job, halo presence orb, working command bar, live customizer. Prototype: tools and voice simulated. Source in [shell/](shell/).
+
+
 ## Status
 
 Early. Named December 11, 2026. First proof planned: one machine, one task family, one assembled surface - a spare desktop (i7, 16GB) running Debian stable, local model plus tool connections, interface generated around a single workflow. Moving from bot to laptop to pocket device is just context.
