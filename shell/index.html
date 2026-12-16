@@ -1116,10 +1116,27 @@
 
   /* ---------- keyboard ---------- */
   document.addEventListener("keydown", function(e){
+    if(e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var tag = (e.target.tagName||"").toLowerCase();
-    if(tag === "input" || tag === "textarea") return;
+    if(e.target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select") return;
+
     var idx = ["1","2","3","4","5"].indexOf(e.key);
-    if(idx > -1) switchTask(ORDER[idx], true);
+    if(idx > -1){
+      $("seg-"+ORDER[idx]).focus();
+      switchTask(ORDER[idx], true);
+      return;
+    }
+
+    // Move focus within the rail. Enter and Space still activate the button.
+    var current = Array.prototype.indexOf.call(railSegs.children, e.target);
+    if(current < 0) return;
+    if(e.key === "ArrowUp" || e.key === "ArrowLeft") idx = (current+ORDER.length-1) % ORDER.length;
+    else if(e.key === "ArrowDown" || e.key === "ArrowRight") idx = (current+1) % ORDER.length;
+    else if(e.key === "Home") idx = 0;
+    else if(e.key === "End") idx = ORDER.length-1;
+    else return;
+    e.preventDefault();
+    railSegs.children[idx].focus();
   });
 
   /* ---------- boot ---------- */
